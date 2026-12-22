@@ -1,21 +1,57 @@
-# TIPE Cryptographie
-Simulation d'échange de clés Diffie-Hellman et de chiffrement AES / EC-ElGamal appliqués aux courbes elliptiques.
-Cryptographie sur courbes elliptiques en Python (TIPE)
+# Cryptographie sur courbes elliptiques en Python
 
-Prérequis :
-Voici ce qui doit être installé sur la machine avant de lancer le code.
-Python 3.x,
-les module pycryptodome (pour l'algorithme AES) matplotlib et numpy (pour l'affichage des courbes)
-=> code :  pip install -r requirements.txt
+Projet de TIPE : arithmétique des courbes elliptiques, échange de clés Diffie-Hellman (ECDH) avec AES-CBC, et chiffrement EC-ElGamal.
 
-Pour lancer la simulation de chiffrement entre Alice et Bob, exécutez le script principal :
+> ⚠️ Projet à but pédagogique. Ne pas l’utiliser pour protéger des données réelles.
+
+## Échange ECDH + AES
+
+```mermaid
+sequenceDiagram
+    participant A as Alice
+    participant B as Bob
+    Note over A,B: Courbe et point de base G publics
+    A->>B: Clé publique a·G
+    B->>A: Clé publique b·G
+    Note over A,B: Secret partagé ab·G, clé = SHA-256(abscisse)
+    A->>B: IV et message chiffré (AES-CBC)
+```
+
+## Installation et lancement
+
+Prérequis : Python 3.
+
+```bash
+git clone https://github.com/Lerinckx/ECC-Cryptography-Python.git
+cd ECC-Cryptography-Python/Code
+pip install -r requirements.txt
+```
+
+Démonstration EC-ElGamal :
+
+```bash
 python main.py
-Le script affichera dans la console la génération des points sur la courbe, l'échange des clés publiques, ainsi que les messages chiffrés et déchiffrés.
+```
 
-Structure des fichiers :
-ECC.py : Définition des classes CourbeElliptique et Point avec la gestion de l'arithmétique modulaire.
-Chiffrement.py : Implémentation des classes DH_AES et EC_ElGamal.
-main.py : Script de test contenant les fonctions de simulation.
+Démonstration ECDH + AES (lance d’abord celle d’EC-ElGamal) :
 
+```bash
+python -c "import main; main.simuler_chiffrement_DH_AES('Bonjour')"
+```
 
-Ce projet a été réalisé dans un cadre éducatif (TIPE) et n'a pas vocation à être utilisé pour sécuriser des données réelles.
+## Organisation
+
+| Fichier | Contenu |
+|---|---|
+| [`Code/ECC.py`](Code/ECC.py) | Classes `CourbeElliptique` et `Point`, arithmétique modulaire |
+| [`Code/Chiffrement.py`](Code/Chiffrement.py) | Classes `DH_AES` et `EC_ElGamal` |
+| [`Code/main.py`](Code/main.py) | Simulations entre Alice et Bob |
+| [`Crypto_Lerinckx.pdf`](Crypto_Lerinckx.pdf) | Présentation du projet, dont Baby-step Giant-step |
+| [`Demos.pdf`](Demos.pdf) | Démonstrations |
+
+## Limites connues
+
+- La racine carrée modulaire (Tonelli-Shanks) est à corriger pour les modules `p ≡ 1 (mod 4)`.
+- Les points d’ordonnée nulle ne sont pas pris en charge.
+- Les clés sont tirées avec `random`, qui n’est pas adapté à la cryptographie.
+- AES-CBC est utilisé sans authentification des messages.

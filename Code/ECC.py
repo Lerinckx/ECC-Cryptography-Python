@@ -172,7 +172,7 @@ class CourbeElliptique:
             bool : True si les courbes sont égales, False sinon.
         """
         
-        return (self.a, self.b, self.mod) == (autre.a, autre.b, autre.p)
+        return (self.a, self.b, self.mod) == (autre.a, autre.b, autre.mod)
     
     def __call__(self, x): 
         """
@@ -309,7 +309,7 @@ class CourbeElliptique:
         assert type(n) == int # Ne marche que si n est entier
         
         if n < 0:
-            return self.mul(-n, -P)  # On prend l'opposé du point
+            return self.scalaire(-n, P.opose())  # On prend l'opposé du point
         
         # Initialisation
         Q = P.copy()
