@@ -43,7 +43,7 @@ python -c "import main; main.simuler_chiffrement_DH_AES('Bonjour')"
 
 | Fichier | Contenu |
 |---|---|
-| [`Code/ECC.py`](Code/ECC.py) | Classes `CourbeElliptique` et `Point`, arithmétique modulaire |
+| [`Code/ECC.py`](Code/ECC.py) | Classes `CourbeElliptique` et `Point`, arithmétique modulaire (dont Tonelli-Shanks) |
 | [`Code/Chiffrement.py`](Code/Chiffrement.py) | Classes `DH_AES` et `EC_ElGamal` |
 | [`Code/main.py`](Code/main.py) | Simulations entre Alice et Bob |
 | [`Crypto_Lerinckx.pdf`](Crypto_Lerinckx.pdf) | Présentation du projet, dont Baby-step Giant-step |
@@ -51,7 +51,5 @@ python -c "import main; main.simuler_chiffrement_DH_AES('Bonjour')"
 
 ## Limites connues
 
-- La racine carrée modulaire (Tonelli-Shanks) est à corriger pour les modules `p ≡ 1 (mod 4)`.
-- Les points d’ordonnée nulle ne sont pas pris en charge.
 - Les clés sont tirées avec `random`, qui n’est pas adapté à la cryptographie.
 - AES-CBC est utilisé sans authentification des messages.

@@ -59,13 +59,15 @@ def residu_quadratique(n, p):
     Si p ≡ 3 (mod 4), utilise une méthode simplifiée. Sinon, utilise l'algorithme de Tonelli-Shanks.
     """
    
+    # Zéro a pour unique racine zéro
+    if n % p == 0:
+        return 0
+
     # Vérifie si n est un résidu quadratique modulo p
     if pow(int(n), (p - 1) // 2, p) != 1:  # Si n n'est pas un résidu quadratique
         raise ValueError(f"{n} n'est pas un résidu quadratique modulo {p}")
     
     # Cas trivial
-    if n == 0:
-        return 0
     if n == 1:
         return 1
 
@@ -88,7 +90,7 @@ def residu_quadratique(n, p):
 
     # Initialisation de x, y, t, m
     x = pow(n, (q + 1) // 2, p)
-    y = pow(n, q, p)
+    y = pow(z, q, p)
     t = pow(n, q, p)
     m = s
 
@@ -106,7 +108,7 @@ def residu_quadratique(n, p):
         b = pow(y, 2 ** (m - i - 1), p)
         m = i
         x = (x * b) % p
-        y = (y * b * b) % p
+        y = (b * b) % p
         t = (t * b * b) % p
 
     return x  # Si t == 1, on a trouvé la racine carrée.
